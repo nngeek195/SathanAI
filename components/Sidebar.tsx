@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useStore } from "@/store/useStore";
 import { db } from "@/lib/firebase";
-import { collection, query, orderBy, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
-import { Plus, MessageSquare, X, LogOut, Key, ChevronRight } from "lucide-react";
+import { collection, query, orderBy, onSnapshot, addDoc, serverTimestamp,doc, deleteDoc } from "firebase/firestore";
+import { Plus, MessageSquare, X, LogOut, Key, ChevronRight,Trash2, ExternalLink } from "lucide-react";
 import { auth } from "@/lib/firebase";
+
 
 export default function Sidebar({ onSelectChat }: { onSelectChat: (chatId: string) => void }) {
   const { user, isSidebarOpen, toggleSidebar, setHasApiKey } = useStore();
@@ -38,7 +39,20 @@ export default function Sidebar({ onSelectChat }: { onSelectChat: (chatId: strin
   };
 
   const logout = () => auth.signOut();
-
+  const deleteChat = async (chatId: string, e: React.MouseEvent) => {
+  e.stopPropagation(); // Prevent selecting the chat while deleting it
+  if (!user || !confirm("Are you sure you want to delete this conversation?")) return;
+  
+  try {
+    await deleteDoc(doc(db, "users", user.uid, "chats", chatId));
+    if (activeId === chatId) {
+      setActiveId(null);
+      onSelectChat(""); 
+    }
+  } catch (error) {
+    console.error("Delete failed:", error);
+  }
+};
   return (
     <>
       <style>{`
@@ -339,6 +353,26 @@ export default function Sidebar({ onSelectChat }: { onSelectChat: (chatId: strin
           border-color: #F5AFAF;
           color: #7A3838;
         }
+        /* Add this inside your <style> tag */
+
+.sb-chat-btn.group:hover .sb-delete-icon {
+  opacity: 1;
+}
+
+.sb-delete-icon {
+  margin-left: auto;
+  color: #D4A0A0;
+  transition: all 0.2s ease;
+  padding: 1px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  opacity: 0; /* Hidden by default */
+}
+
+.sb-delete-icon:hover {
+  background: #FFF0F0;
+  color: #C05050;
+}
 
         .sb-action-btn.danger { color: #C05050; }
         .sb-action-btn.danger:hover { background: #FFF0F0; border-color: #F5AFAF; color: #A03030; }
@@ -374,33 +408,44 @@ export default function Sidebar({ onSelectChat }: { onSelectChat: (chatId: strin
         </div>
 
         {/* Chat list */}
-        <div className="sb-list-area">
-          <p className="sb-section-label">Recent Chats</p>
+<div className="sb-list-area">
+  <p className="sb-section-label">Recent Chats</p>
 
-          {chats.length === 0 ? (
-            <div className="sb-empty-chats">
-              <div className="sb-empty-icon">
-                <MessageSquare size={18} />
-              </div>
-              <span>No conversations yet.<br />Start a new one above.</span>
-            </div>
-          ) : (
-            chats.map((chat, i) => (
-              <button
-                key={chat.id}
-                className={`sb-chat-btn ${activeId === chat.id ? "active" : ""}`}
-                style={{ animationDelay: `${i * 30}ms` }}
-                onClick={() => handleSelect(chat.id)}
-              >
-                <span className="sb-chat-icon">
-                  <MessageSquare size={14} />
-                </span>
-                <span className="sb-chat-title">{chat.title}</span>
-                <ChevronRight size={13} className="sb-chat-arrow" />
-              </button>
-            ))
-          )}
-        </div>
+  {chats.length === 0 ? (
+    <div className="sb-empty-chats">
+      <div className="sb-empty-icon">
+        <MessageSquare size={18} />
+      </div>
+      <span>No conversations yet.<br />Start a new one above.</span>
+    </div>
+  ) : (
+    chats.map((chat, i) => (
+      <button
+        key={chat.id}
+        /* ADDED 'group' class here */
+        className={`sb-chat-btn group ${activeId === chat.id ? "active" : ""}`}
+        style={{ animationDelay: `${i * 30}ms` }}
+        onClick={() => handleSelect(chat.id)}
+      >
+        <span className="sb-chat-icon">
+          <MessageSquare size={14} />
+        </span>
+        
+        <span className="sb-chat-title">{chat.title}</span>
+        
+        {/* The Arrow: Hides when hovering the button */}
+        <ChevronRight size={13} className="sb-chat-arrow group-hover:opacity-0 transition-opacity" />
+
+        {/* The Trash: Shows when hovering the button */}
+        <Trash2 
+          size={14} 
+          className="sb-delete-icon" 
+          onClick={(e) => deleteChat(chat.id, e)}
+        />
+      </button>
+    ))
+  )}
+</div>
 
         {/* Footer */}
         <div className="sb-footer">

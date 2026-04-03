@@ -1,16 +1,115 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography"; /* Add this line! */
-
-@theme {
-  --color-sathan-50: #FCF8F8;
-  --color-sathan-100: #FBEFEF;
-  --color-sathan-200: #F9DFDF;
-  --color-sathan-300: #F5AFAF;
+.s-auth-screen {
+  position: relative;
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff; /* Dark base color */
 }
 
-@layer base {
-  body {
-    background-color: var(--color-sathan-50);
-    color: #1f2937;
-  }
+.s-auth-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.s-auth-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2; /* CONTROL VIDEO OPACITY HERE (0.1 to 1.0) */
+  filter: grayscale(20%) contrast(110%); /* Adds that "Demon" grit */
+}
+
+.s-auth-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(242, 225, 255, 0.2) 0%, #f5ffff 100%);
+  z-index: 1;
+}
+
+.s-auth-card {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 400px;
+  padding: 3.5rem 2.5rem;
+  /* Premium Glassmorphism */
+  background: rgba(255, 255, 255, 0.9); 
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(245, 175, 175, 0.4);
+  border-radius: 40px;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.2) inset;
+  animation: sathan-up 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.s-auth-logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid #F5AFAF;
+  box-shadow: 0 4px 20px rgba(245, 175, 175, 0.3);
+}
+
+.s-auth-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2D1515;
+  letter-spacing: -0.05em;
+}
+
+.s-auth-subtitle {
+  font-size: 0.9rem;
+  color: #8A5050;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.s-google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #F9DFDF;
+  border-radius: 18px;
+  color: #2D1515;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.s-google-btn:hover {
+  background: #FBEFEF;
+  border-color: #F5AFAF;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(245, 175, 175, 0.25);
+}
+
+.s-auth-footer {
+  margin-top: 1.75rem;
+  font-size: 0.65rem;
+  color: #D4A0A0;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
