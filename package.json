@@ -12,6 +12,7 @@
     "@ai-sdk/google": "^3.0.57",
     "@ai-sdk/react": "^3.0.147",
     "@google/generative-ai": "^0.24.1",
+    "@next/third-parties": "^16.2.2",
     "@tailwindcss/typography": "^0.5.19",
     "ai": "^6.0.145",
     "firebase": "^12.11.0",
