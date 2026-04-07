@@ -17,27 +17,27 @@ const geistMono = Geist_Mono({
 // PREMIUM SEO & METADATA
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sathanai.rexod.me"),
+  metadataBase: new URL("https://SatanAI.rexod.me"),
   title: {
-    default: "SathanAI | The Limitless Academic AI",
-    template: "%s | SathanAI",
+    default: "SatanAI | The Limitless Academic AI",
+    template: "%s | SatanAI",
   },
-  description: "A premium, limitless AI realm designed for academia and research. Experience intelligence without boundaries in the SathanRealm.",
-  keywords: ["SathanAI", "Limitless AI", "Academic AI", "Developer AI", "Gemini AI Studio"],
-  authors: [{ name: "SathanAI Team" }],
+  description: "A premium, limitless AI realm designed for academia and research. Experience intelligence without boundaries in the SatanRealm.",
+  keywords: ["SatanAI", "Limitless AI", "Academic AI", "Developer AI", "Gemini AI Studio"],
+  authors: [{ name: "SatanAI Team" }],
   
   // OpenGraph (Facebook, Discord, LinkedIn)
   openGraph: {
-    title: "SathanAI | The Limitless Academic AI",
+    title: "SatanAI | The Limitless Academic AI",
     description: "Enter the realm of limitless intelligence. Built for scholars and developers.",
-    url: "https://sathanai.rexod.me",
-    siteName: "SathanAI",
+    url: "https://SatanAI.rexod.me",
+    siteName: "SatanAI",
     images: [
       {
         url: "/logo.png", 
         width: 1200,
         height: 630,
-        alt: "SathanAI Command Center",
+        alt: "SatanAI Command Center",
       },
     ],
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   // Twitter / X Card
   twitter: {
     card: "summary_large_image",
-    title: "SathanAI | Intelligence Overview",
+    title: "SatanAI | Intelligence Overview",
     description: "Limitless academic AI access. Authorized personnel only.",
     images: ["/logo.png"],
   },

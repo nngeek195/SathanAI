@@ -135,9 +135,9 @@ export default function UserHistoryPage({ params }: { params: Promise<{ id: stri
                 <div style={{ width: "100%" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "0.6rem" }}>
                     <div style={{ width: "24px", height: "24px", borderRadius: "8px", border: "1.5px solid #F5AFAF", overflow: "hidden", position: "relative" }}>
-                       <Image src="/logo.png" alt="SathanAI" fill />
+                       <Image src="/logo.png" alt="SatanAI" fill />
                     </div>
-                    <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#C08080", textTransform: "uppercase" }}>SathanAI Transmission</span>
+                    <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#C08080", textTransform: "uppercase" }}>SatanAI Transmission</span>
                   </div>
                   <div style={{ background: "#fff", border: "1px solid #F9DFDF", padding: "1.5rem 2rem", borderRadius: "5px 24px 24px 24px", boxShadow: "0 4px 20px rgba(245,175,175,0.05)" }}>
                     <AIMarkdown content={m.content} />

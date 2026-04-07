@@ -390,9 +390,9 @@ export default function Sidebar({ onSelectChat }: { onSelectChat: (chatId: strin
         <div className="sb-top">
           <div className="sb-brand">
             <div className="sb-logo">
-              <Image src="/logo.png" alt="SathanAI" fill sizes="32px" style={{ objectFit: "cover" }} />
+              <Image src="/logo.png" alt="SatanAI" fill sizes="32px" style={{ objectFit: "cover" }} />
             </div>
-            <span className="sb-brand-name">SathanAI</span>
+            <span className="sb-brand-name">SatanAI</span>
           </div>
           <button className="sb-close md:hidden" onClick={toggleSidebar} aria-label="Close sidebar">
             <X size={16} />

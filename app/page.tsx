@@ -72,7 +72,7 @@ const Thinking = () => (
     <span style={{ fontSize: "0.8rem", color: "#E08080" }}>✦</span>
     <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
       {[0, 160, 320].map((d, i) => (
-        <span key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: "#E08080", display: "block", animation: `sathan-blink 1.4s ease-in-out ${d}ms infinite` }} />
+        <span key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: "#E08080", display: "block", animation: `satan-blink 1.4s ease-in-out ${d}ms infinite` }} />
       ))}
     </div>
     <span style={{ fontSize: "0.8125rem", color: "#B06060", fontStyle: "italic" }}>Thinking…</span>
@@ -209,7 +209,7 @@ export default function Home() {
     <div style={{ height: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FCF8F8" }}>
        <div style={{ display: "flex", gap: 5 }}>
           {[0, 160, 320].map((d, i) => (
-            <span key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: "#E08080", display: "block", animation: `sathan-blink 1.4s ease-in-out ${d}ms infinite` }} />
+            <span key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: "#E08080", display: "block", animation: `satan-blink 1.4s ease-in-out ${d}ms infinite` }} />
           ))}
         </div>
     </div>
@@ -224,9 +224,9 @@ export default function Home() {
       <div className="s-auth-card">
         <div className="s-auth-brand">
           <div className="s-auth-logo"><Image src="/logo.png" alt="Logo" fill sizes="44px" style={{ objectFit: "cover" }} /></div>
-          <h1 className="s-auth-title">SathanAI</h1>
+          <h1 className="s-auth-title">SatanAI</h1>
         </div>
-        <p className="s-auth-subtitle">Welcome to the SathanAI Realm.</p>
+        <p className="s-auth-subtitle">Welcome to the SatanAI Realm.</p>
         <button onClick={handleLogin} className="s-google-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" style={{ marginRight: '8px' }}>
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -251,9 +251,9 @@ export default function Home() {
           <div className="s-auth-logo"><Image src="/logo.png" alt="Logo" fill sizes="44px" style={{ objectFit: "cover" }} /></div>
           <h1 className="s-auth-title" style={{ fontSize: '1.75rem' }}>Academic Charter</h1>
         </div>
-        <p className="s-auth-footer" style={{ marginTop: 0, marginBottom: '1.5rem' }}>SathanAI Operational Protocol</p>
+        <p className="s-auth-footer" style={{ marginTop: 0, marginBottom: '1.5rem' }}>SatanAI Operational Protocol</p>
         <div className="s-charter-content">
-          <h3>1. Academic & Free Status</h3><p>SathanAI is a non-commercial, free project provided for academic purposes.</p>
+          <h3>1. Academic & Free Status</h3><p>SatanAI is a non-commercial, free project provided for academic purposes.</p>
           <h3>2. Absolute User Responsibility</h3><p>Users are solely responsible for any activity. Developers hold no liability.</p>
           <h3>3. Developer Indemnity</h3><p>By accepting, you agree that developers are not responsible for AI interactions.</p>
           <h3>4. Administrative Authority</h3><p>Admins reserve the power to ban users without notice for harmful behavior.</p>
@@ -283,16 +283,16 @@ export default function Home() {
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', sans-serif; background: #FCF8F8; color: #2D1515; height: 100dvh; overflow: hidden; }
-        @keyframes sathan-blink { 0%, 80%, 100% { opacity: 0.18; transform: scale(0.75); } 40% { opacity: 1; transform: scale(1); } }
-        @keyframes sathan-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes sathan-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes satan-blink { 0%, 80%, 100% { opacity: 0.18; transform: scale(0.75); } 40% { opacity: 1; transform: scale(1); } }
+        @keyframes satan-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes satan-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
         .s-auth-screen { position: relative; height: 100dvh; width: 100vw; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1a0a0a; }
         .s-auth-bg-wrap { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
         .s-auth-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.25; filter: grayscale(20%) contrast(110%); pointer-events: none; }
         .s-auth-overlay { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(45,21,21,0.2) 0%, #1a0a0a 100%); z-index: 1; pointer-events: none; }
 
-        .s-auth-card, .s-charter-card { position: relative; z-index: 10; width: 90%; max-width: 400px; padding: 3.5rem 2.5rem; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px); border: 1px solid rgba(245, 175, 175, 0.4); border-radius: 40px; text-align: center; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5); animation: sathan-up 0.8s ease; pointer-events: auto; }
+        .s-auth-card, .s-charter-card { position: relative; z-index: 10; width: 90%; max-width: 400px; padding: 3.5rem 2.5rem; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px); border: 1px solid rgba(245, 175, 175, 0.4); border-radius: 40px; text-align: center; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5); animation: satan-up 0.8s ease; pointer-events: auto; }
         .s-charter-card { max-width: 580px; text-align: left; }
         .s-charter-content { flex: 1; overflow-y: auto; padding: 1.25rem; background: #FFFBFB; border: 1px solid #F9DFDF; border-radius: 20px; margin-bottom: 1.5rem; max-height: 40vh; }
         .s-charter-content h3 { font-size: 0.85rem; color: #C85050; margin-bottom: 0.5rem; margin-top: 1rem; }
@@ -312,18 +312,18 @@ export default function Home() {
         .s-logo { position: relative; width: 36px; height: 36px; border-radius: 11px; overflow: hidden; border: 1.5px solid #F5AFAF; flex-shrink: 0; }
         .s-name { font-family: 'Playfair Display', serif; font-size: 1.1875rem; font-weight: 700; color: #2D1515; }
         .s-badge { display: flex; align-items: center; gap: 0.4rem; font-size: 0.6875rem; font-weight: 500; color: #B06060; background: #FBEFEF; border: 1px solid #F9DFDF; border-radius: 100px; padding: 0.3rem 0.875rem; }
-        .s-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #E07070; box-shadow: 0 0 7px rgba(224,112,112,0.55); animation: sathan-blink 2s ease-in-out infinite; }
+        .s-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #E07070; box-shadow: 0 0 7px rgba(224,112,112,0.55); animation: satan-blink 2s ease-in-out infinite; }
 
         .s-scroll { flex: 1; overflow-y: auto; padding: 2.5rem 1rem 1.5rem; }
         .s-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
-        .s-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52vh; text-align: center; gap: 1.375rem; animation: sathan-up 0.55s ease; }
-        .s-orb { position: relative; width: 82px; height: 82px; border-radius: 28px; overflow: hidden; border: 2px solid #F5AFAF; animation: sathan-float 4s ease-in-out infinite; }
+        .s-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52vh; text-align: center; gap: 1.375rem; animation: satan-up 0.55s ease; }
+        .s-orb { position: relative; width: 82px; height: 82px; border-radius: 28px; overflow: hidden; border: 2px solid #F5AFAF; animation: satan-float 4s ease-in-out infinite; }
         .s-empty-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #2D1515; letter-spacing: -0.04em; }
         .s-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 420px; }
         .s-chip { font-size: 0.8125rem; color: #9A5858; background: rgba(255,255,255,0.65); border: 1px solid #F9DFDF; border-radius: 100px; padding: 0.4rem 1rem; cursor: pointer; transition: all 0.18s ease; }
         .s-chip:hover { background: #FBEFEF; border-color: #F5AFAF; transform: translateY(-1px); }
 
-        .s-row { display: flex; flex-direction: column; padding: 0.5rem 0; animation: sathan-up 0.22s ease; }
+        .s-row { display: flex; flex-direction: column; padding: 0.5rem 0; animation: satan-up 0.22s ease; }
         .s-row-user { align-items: flex-end; }
         .s-row-ai { align-items: flex-start; }
         .s-user { max-width: 68%; background: linear-gradient(145deg, #E87878 0%, #C85050 100%); color: #fff; border-radius: 20px 20px 5px 20px; padding: 0.875rem 1.25rem; font-size: 0.9375rem; line-height: 1.68; box-shadow: 0 4px 20px rgba(200,80,80,0.2); }
@@ -338,7 +338,7 @@ export default function Home() {
         .s-send { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(145deg, #E87878, #C85050); border: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
         .s-send:disabled { opacity: 0.32; cursor: not-allowed; }
         .s-note { text-align: center; font-size: 0.6875rem; color: #C4A0A0; margin-top: 0.625rem; }
-        .s-scrbtn { position: fixed; bottom: 6.5rem; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.88); border: 1.5px solid #F5AFAF; color: #C87070; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(245,175,175,0.22); z-index: 25; animation: sathan-up 0.2s ease; }
+        .s-scrbtn { position: fixed; bottom: 6.5rem; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.88); border: 1.5px solid #F5AFAF; color: #C87070; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(245,175,175,0.22); z-index: 25; animation: satan-up 0.2s ease; }
       `}</style>
 
       <div style={{ display: "flex", width: "100vw", height: "100dvh", overflow: "hidden", background: "#FCF8F8" }}>
@@ -348,7 +348,7 @@ export default function Home() {
             <div className="s-brand">
               <button className="s-menu-btn" onClick={toggleSidebar} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#C85050', paddingRight: '8px' }}><Menu size={22} /></button>
               <div className="s-logo"><Image src="/logo.png" alt="Logo" fill sizes="36px" style={{ objectFit: "cover" }} /></div>
-              <span className="s-name">SathanAI</span>
+              <span className="s-name">SatanAI</span>
             </div>
             <div className="s-badge"><span className="s-badge-dot" />Online</div>
           </header>
@@ -370,8 +370,8 @@ export default function Home() {
                   <div key={msg.id} className={`s-row ${isUser ? "s-row-user" : "s-row-ai"}`}>
                     {!isUser && (
                       <div className="s-ai-head">
-                        <div className="s-ai-avatar"><Image src="/logo.png" alt="SathanAI" fill sizes="24px" style={{ objectFit: "cover" }} /></div>
-                        <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#C08080', textTransform: 'uppercase' }}>SathanAI</span>
+                        <div className="s-ai-avatar"><Image src="/logo.png" alt="SatanAI" fill sizes="24px" style={{ objectFit: "cover" }} /></div>
+                        <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#C08080', textTransform: 'uppercase' }}>SatanAI</span>
                       </div>
                     )}
                     {isUser ? <div className="s-user">{content}</div> : <div className="s-ai-bubble"><AIMarkdown content={content} /></div>}
@@ -383,7 +383,7 @@ export default function Home() {
                 <div className="s-row s-row-ai">
                   <div className="s-ai-head">
                     <div className="s-ai-avatar"><Image src="/logo.png" alt="AI" fill sizes="24px" style={{ objectFit: "cover" }} /></div>
-                    <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#C08080', textTransform: 'uppercase' }}>SathanAI</span>
+                    <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#C08080', textTransform: 'uppercase' }}>SatanAI</span>
                   </div>
                   <Thinking />
                 </div>
@@ -400,11 +400,11 @@ export default function Home() {
             <div className="s-fin">
               <form onSubmit={submit}>
                 <div className="s-ibox">
-                  <TextareaAutosize value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }} minRows={1} maxRows={8} placeholder="Message SathanAI…" className="s-textarea" />
+                  <TextareaAutosize value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }} minRows={1} maxRows={8} placeholder="Message SatanAI…" className="s-textarea" />
                   <button type="submit" disabled={!input.trim() || isLoading} className="s-send"><ArrowUp size={17} /></button>
                 </div>
               </form>
-              <p className="s-note">SathanAI can make mistakes. Verify important information.</p>
+              <p className="s-note">SatanAI can make mistakes. Verify important information.</p>
             </div>
           </footer>
         </div>
